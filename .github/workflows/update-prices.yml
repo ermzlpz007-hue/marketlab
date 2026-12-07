@@ -1,0 +1,30 @@
+name: Update real prices
+
+# Runs every weekday after the US stock market closes (22:37 UTC = 5:37 pm New York in winter,
+# 6:37 pm in summer), and whenever you press "Run workflow" on the Actions tab.
+on:
+  schedule:
+    - cron: "37 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download closing prices
+        run: python3 -I tools/fetch_real.py "$RUNNER_TEMP/out"
+      - name: Build data/prices.json
+        run: python3 -I tools/build_prices.py "$RUNNER_TEMP/out" data/prices.json
+      - name: Save the new prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json
+          git diff --staged --quiet || (git commit -m "Update real prices" && git push)

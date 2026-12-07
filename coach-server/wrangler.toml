@@ -1,0 +1,17 @@
+name = "market-lab-coach"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Websites allowed to use the Coach (comma-separated). Change this to your own site's address.
+ALLOWED_ORIGINS = "https://ermzlpz007-hue.github.io"
+# The Claude model. claude-opus-5-5 gives the best answers; claude-haiku-5-5 costs about 40 times less.
+MODEL = "claude-opus-5-5"
+
+# At most 6 questions per minute from each visitor.
+[[ratelimits]]
+name = "COACH_LIMIT"
+namespace_id = "1001"
+simple = { limit = 6, period = 60 }
+
+# The API key is a secret, never written here. Set it with:  npx wrangler secret put ANTHROPIC_API_KEY

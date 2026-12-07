@@ -1,0 +1,17 @@
+{
+  "name": "market-lab-coach",
+  "private": true,
+  "description": "The server that lets Market Lab's Coach talk to Claude without putting the API key on the website.",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "build:dashboard": "esbuild src/index.js --bundle --format=esm --platform=browser --minify --legal-comments=eof --outfile=dist/worker.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.170.0"
+  }
+}

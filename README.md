@@ -1,5 +1,7 @@
 # Market Lab website
 
+**Live site:** https://ermzlpz007-hue.github.io/marketlab/
+
 Market Lab as a normal website: 107 lessons, reviews, exams, a pretend trading desk, real market prices and free university courses, in English and Spanish.
 
 ## What's in this folder
@@ -8,6 +10,8 @@ Market Lab as a normal website: 107 lessons, reviews, exams, a pretend trading d
 | --- | --- |
 | `index.html` | The whole app |
 | `site-shim.js` | Swaps the Claude-only features for browser ones (see below) |
+| `config.js` | Website settings: put your Coach server's address here to switch the Coach on |
+| `coach-server/` | The small server that lets the Coach talk to Claude (see its README) |
 | `data/prices.json` | Real closing prices for 38 markets, read by the Real markets page |
 | `.github/workflows/update-prices.yml` | Updates `data/prices.json` every weekday evening |
 | `tools/fetch_real.py` | Downloads the prices (used by the workflow) |
@@ -35,7 +39,7 @@ A custom address like `marketlab.com` costs about $10 to $15 a year from a domai
 | Saving progress | Saved in each visitor's browser. Clearing browser data erases it. The Backup page makes a code (or a .txt file) to move progress to another device. |
 | Real prices | Read from `data/prices.json`, updated by the workflow every weekday evening. |
 | Read it to me | Uses the browser's built-in voice. |
-| The Coach and "Explain it another way" | Hidden. Model answers in "explain it" tasks still work. |
+| The Coach and "Explain it another way" | Off until you set up the Coach server and put its address in `config.js` (see below). Model answers in "explain it" tasks always work. |
 
 ## Before you share it publicly: the price data
 
@@ -47,15 +51,13 @@ Options:
 - Ask the data provider for permission, or use a paid plan that allows public display.
 - Turn real prices off: delete `data/prices.json` and the workflow. The Real markets page then says prices couldn't load, and everything else keeps working.
 
-## Turning the Coach on later
+## Turning on the Coach
 
-The Coach needs an AI model, and the key for it must never go in these files, because anyone could read it. It has to live on a small server you run (for example a Cloudflare Worker or Vercel function) that receives `{ "input": ... }` and answers `{ "text": "..." }`. Then set its address in `index.html`:
+The Coach needs Claude, and the key for it must never go in the website files, because anyone could read it. The `coach-server` folder holds a small server that keeps the key safe. It runs free on Cloudflare; the Claude answers cost roughly 1 to 2 US cents each with the default model, or about 40 times less with Claude Haiku. Set it up with an adult, following `coach-server/README.md`:
 
-```html
-<script>window.SITE = { coachUrl: "https://your-server.example/coach" };</script>
-```
-
-Each Coach answer then costs a little money on your AI account, so add a usage limit on the server.
+1. Get a Claude API key at console.anthropic.com and **set a monthly spending limit**.
+2. Paste `coach-server/dist/worker.js` into a new Cloudflare Worker, and add the key and your site's address as settings.
+3. Put the Worker's address in `config.js` and upload that file.
 
 ## Updating the site after changes in Claude
 
