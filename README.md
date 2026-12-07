@@ -81,7 +81,31 @@ Do this with a parent or another adult. You'll be looking after other people's n
    - If you're asked for an edition, keep **Standard**. Keep the database ID as `(default)`.
    - Choose a location near your learners. It can't be changed later.
    - Choose **Start in production mode**, then create it.
-   - Open the **Rules** tab, replace everything there with the contents of `firebase/firestore.rules`, and click **Publish**.
+   - Open the **Rules** tab (it appears once the database exists). Select everything in the box and delete it, paste in the rules below (on GitHub, the copy button is at the top right of the box), and click **Publish**. The same rules are in `firebase/firestore.rules`.
+
+     ```
+     rules_version = '2';
+
+     // Market Lab: database rules for Google sign-in.
+     // Each signed-in person can read, save and delete only their own progress,
+     // stored at data/users/{their user ID}/progress. Nobody can read anyone else's.
+     // Paste this into Firebase: Firestore Database > Rules > Publish.
+     service cloud.firestore {
+       match /databases/{database}/documents {
+         match /data/users/{uid}/{docId} {
+           allow read, delete: if request.auth != null && request.auth.uid == uid;
+           allow create, update: if request.auth != null && request.auth.uid == uid
+             && docId == "progress"
+             && request.resource.data.keys().hasOnly(["json", "xp", "updated"])
+             && request.resource.data.json is string
+             && request.resource.data.json.size() < 900000
+             && request.resource.data.xp is number
+             && request.resource.data.updated == request.time;
+         }
+       }
+     }
+     ```
+
 8. Upload the changed `config.js` to GitHub. About a minute later, the **Sign in** button appears on your site.
 
 ### How much it can handle for free
