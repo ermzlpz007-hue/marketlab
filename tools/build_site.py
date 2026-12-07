@@ -8,6 +8,7 @@ What it changes:
 - loads site-shim.js first, which swaps Claude-only features for browser ones
 - reads real prices from data/prices.json instead of Claude's database
 - rewords the few sentences that talk about Claude accounts
+- adds optional Google sign-in (site-shim.js does the work; config.js switches it on)
 """
 import sys
 
@@ -58,6 +59,49 @@ rep('const ES_UI = {\n', 'const ES_UI = {\n' + "\n".join(es_entries) + "\n")
 # the "explain it in your own words" check is written in both languages in place
 rep('T("This asks Claude to read your answer. It uses a little of <b>your own</b> Claude usage, and the first time Claude asks for your permission.","Esto le pide a Claude que lea tu respuesta. Usa un poco de <b>tu propio</b> uso de Claude, y la primera vez Claude te pide permiso.")',
     'T("This sends your answer to the Coach, an AI, for feedback. Don\'t include personal details like your full name or address.","Esto envía tu respuesta al tutor, una IA, para que te dé su opinión. No incluyas datos personales como tu nombre completo o tu dirección.")')
+
+# Google sign-in: progress saves to a Google account instead of a Claude account
+for old, new in [("Claude account", "Google account"), ("cuenta de Claude", "cuenta de Google")]:
+    if old not in s:
+        sys.exit(f"Expected to find {old!r}")
+    s = s.replace(old, new)
+# a "Sign in" button in the top bar; site-shim.js shows it when config.js has Firebase settings
+rep('<button class="icon-btn" id="open-settings"',
+    '<button class="icon-btn" id="auth-btn" type="button" hidden data-en="Sign in">Sign in</button>\n    <button class="icon-btn" id="open-settings"')
+rep('oneRow(".brand, #nav a, #xpchip, #lang-btn, #open-settings")', 'oneRow(".brand, #nav a, #xpchip, #lang-btn, #auth-btn, #open-settings")')
+rep('oneRow(".brand, #menu-btn, #xpchip, #lang-btn, #open-settings")', 'oneRow(".brand, #menu-btn, #xpchip, #lang-btn, #auth-btn, #open-settings")')
+rep('const ES_UI = {\n', 'const ES_UI = {\n"Sign in":"Iniciar sesión","Account":"Cuenta","Sign in with Google":"Inicia sesión con Google","Your account":"Tu cuenta",\n'
+    '"to keep your progress on all your devices, or to bring it here from another one.":"para tener tu progreso en todos tus dispositivos, o para traerlo aquí desde otro.",\n')
+# on phones the button moves into the Menu panel, like the language button
+rep('.top.tiny.menu-open #lang-btn{display:inline-flex}',
+    '.top.tiny.menu-open #lang-btn{display:inline-flex}\n.top.tiny #auth-btn{display:none;order:11}\n.top.tiny.menu-open #auth-btn{display:inline-flex}')
+rep('if(e.target.closest("#nav a, #lang-btn, #open-settings")) setMenu(false);',
+    'if(e.target.closest("#nav a, #lang-btn, #auth-btn, #open-settings")) setMenu(false);')
+# if the database refuses a save (for example, its rules aren't set up), keep saving in the browser
+rep('["invalid_argument","not_granted","capability_disabled","capability_removed","revoked","transform_error"]',
+    '["invalid_argument","not_granted","capability_disabled","capability_removed","revoked","transform_error","permission-denied","unauthenticated","invalid-argument"]')
+# changes made while a save was on its way get saved too, instead of waiting for the next change
+rep('  try{ await dbRef.set(JSON.parse(JSON.stringify(S))); }\n',
+    '  try{ await dbRef.set(JSON.parse(JSON.stringify(S))); if(dirty){ clearTimeout(saveTimer); saveTimer=setTimeout(flush, document.visibilityState==="hidden"?0:900); } }\n')
+# progress loaded from the account is copied to the browser too, so the browser copy is never behind
+rep('applySettings(); loaded=true; }', 'applySettings(); loaded=true; try{ localStorage.setItem("marketlab", JSON.stringify(S)); }catch(e){} }')
+# save straight away when the page is hidden (switching apps on a phone), and let site-shim.js
+# save right before signing out, or stop saving before an account is deleted
+rep('  }catch(e){ console.warn("cloud save unavailable", e); dbRef=null; setStore("browser"); }\n})();\n',
+    '  }catch(e){ console.warn("cloud save unavailable", e); dbRef=null; setStore("browser"); }\n})();\n'
+    'document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden" && dirty && dbRef){ clearTimeout(saveTimer); flush(); } });\n'
+    'window.siteProgress = {\n'
+    '  kind: ()=>storeKind,\n'
+    '  async saveNow(){ try{ localStorage.setItem("marketlab", JSON.stringify(S)); }catch(e){} if(!dbRef) return false; clearTimeout(saveTimer); for(let i=0; saving && i<100; i++) await new Promise(r=>setTimeout(r,50)); if(saving) return false; dirty=true; await flush(); return !!dbRef && !dirty; },\n'
+    '  stop(){ clearTimeout(saveTimer); dbRef=null; }\n'
+    '};\n')
+# "Sign in with Google" where Market Lab talks about saving progress (only once sign-in is set up)
+rep('    <p class="small muted">${saveNote()}</p>\n    <p class="small muted">Market Lab is for learning. Nothing here is advice about real investments.</p>',
+    '    <p class="small muted">${saveNote()}</p>${window.siteAccount&&siteAccount.state==="out"?`\n    <p class="small muted"><button class="linkbtn" type="button" data-signin>Sign in with Google</button> to keep your progress on all your devices, or to bring it here from another one.</p>`:""}\n    <p class="small muted">Market Lab is for learning. Nothing here is advice about real investments.</p>')
+rep('<a class="btn quiet" href="#backup" style="text-decoration:none">Back up now</a></div>`;',
+    '<div class="row" style="gap:8px">${window.siteAccount&&siteAccount.state==="out"?`<button class="btn quiet" type="button" data-signin>Sign in with Google</button>`:""}<a class="btn quiet" href="#backup" style="text-decoration:none">Back up now</a></div></div>`;')
+rep('<a class="btn quiet small" href="#backup" id="to-backup" style="justify-self:start;text-decoration:none">Back up or restore</a></div>',
+    '${window.siteAccount&&siteAccount.state?`<button class="btn quiet small" type="button" data-signin style="justify-self:start">${siteAccount.state==="in"?"Your account":"Sign in with Google"}</button>`:""}<a class="btn quiet small" href="#backup" id="to-backup" style="justify-self:start;text-decoration:none">Back up or restore</a></div>')
 
 # the <title> and meta tag the artifact page carried go into the real <head>
 title = "<title>Market Lab</title>\n"

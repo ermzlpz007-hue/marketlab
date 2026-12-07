@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Market Lab: database rules for Google sign-in.
+// Each signed-in person can read, save and delete only their own progress,
+// stored at data/users/{their user ID}/progress. Nobody can read anyone else's.
+// Paste this into Firebase: Firestore Database > Rules > Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /data/users/{uid}/{docId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && docId == "progress"
+        && request.resource.data.keys().hasOnly(["json", "xp", "updated"])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 900000
+        && request.resource.data.xp is number
+        && request.resource.data.updated == request.time;
+    }
+  }
+}

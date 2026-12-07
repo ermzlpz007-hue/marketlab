@@ -97,6 +97,8 @@ a{color:var(--accent)}
 .top.menu-open .menu-btn{background:var(--sunk)}
 .top.tiny #lang-btn{display:none;order:11}
 .top.tiny.menu-open #lang-btn{display:inline-flex}
+.top.tiny #auth-btn{display:none;order:11}
+.top.tiny.menu-open #auth-btn{display:inline-flex}
 .top.menu-open{max-height:100vh;max-height:100dvh;overflow-y:auto}
 
 main{max-width:1100px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -712,6 +714,7 @@ details.lmod[open] .lrows{animation:rise .35s var(--ease) both}
     </nav>
     <span class="xp-chip" id="xpchip" title="Your experience points" data-en-title="Your experience points"><span class="xp-star" aria-hidden="true">★</span> <span id="xpnum">0</span> XP</span>
     <button class="icon-btn" id="lang-btn" data-notr lang="es" aria-label="Cambiar a español">Español</button>
+    <button class="icon-btn" id="auth-btn" type="button" hidden data-en="Sign in">Sign in</button>
     <button class="icon-btn" id="open-settings" aria-label="Reading and comfort settings" data-en-aria="Reading and comfort settings"><span data-notr aria-hidden="true">Aa</span><span class="btn-word" data-en="Settings">Settings</span></button>
   </div>
 </header>
@@ -722,6 +725,8 @@ details.lmod[open] .lrows{animation:rise .35s var(--ease) both}
 <script id="i18n-es-ui">
 /* Spanish interface text: exact English text segment -> Spanish. */
 const ES_UI = {
+"Sign in":"Iniciar sesión","Account":"Cuenta","Sign in with Google":"Inicia sesión con Google","Your account":"Tu cuenta",
+"to keep your progress on all your devices, or to bring it here from another one.":"para tener tu progreso en todos tus dispositivos, o para traerlo aquí desde otro.",
 "This asks the Coach, an AI, to explain the card a different way.":"Esto le pide al tutor, una IA, que explique la tarjeta de otra forma.",
 "The coach is an AI called Claude, made by Anthropic.":"El tutor es una IA llamada Claude, creada por Anthropic.",
 "Your questions are sent to Claude so it can answer. Don't share personal details like your full name, address or passwords.":"Tus preguntas se envían a Claude para que pueda responder. No compartas datos personales como tu nombre completo, tu dirección o contraseñas.",
@@ -834,9 +839,9 @@ const ES_UI = {
 "Back up or restore your progress":"Haz una copia o restaura tu progreso",
 ". Market Lab is for learning. The practice desk uses made-up companies, the Real markets page uses real prices, and nothing here is advice about real investments.":". Market Lab es para aprender. La mesa de práctica usa empresas inventadas, la página Mercados reales usa precios reales y nada de esto es un consejo sobre inversiones reales.",
 "Checking where your progress is saved…":"Comprobando dónde se guarda tu progreso…",
-"Your progress saves to your Claude account automatically, so it follows you to any device.":"Tu progreso se guarda solo en tu cuenta de Claude, así que te sigue a cualquier dispositivo.",
+"Your progress saves to your Google account automatically, so it follows you to any device.":"Tu progreso se guarda solo en tu cuenta de Google, así que te sigue a cualquier dispositivo.",
 "Your progress saves in this browser only. It stays on this device, and clearing your browser data erases it.":"Tu progreso se guarda solo en este navegador. Se queda en este dispositivo, y si borras los datos del navegador se pierde.",
-"Your progress saves to your Claude account automatically, so it follows you to any device. A backup code lets you move your progress to another phone, tablet or computer, or get it back if your browser data is erased.":"Tu progreso se guarda solo en tu cuenta de Claude, así que te sigue a cualquier dispositivo. Un código de copia te permite pasar tu progreso a otro teléfono, tableta u ordenador, o recuperarlo si se borran los datos del navegador.",
+"Your progress saves to your Google account automatically, so it follows you to any device. A backup code lets you move your progress to another phone, tablet or computer, or get it back if your browser data is erased.":"Tu progreso se guarda solo en tu cuenta de Google, así que te sigue a cualquier dispositivo. Un código de copia te permite pasar tu progreso a otro teléfono, tableta u ordenador, o recuperarlo si se borran los datos del navegador.",
 "Your progress saves in this browser only. It stays on this device, and clearing your browser data erases it. A backup code lets you move your progress to another phone, tablet or computer, or get it back if your browser data is erased.":"Tu progreso se guarda solo en este navegador. Se queda en este dispositivo, y si borras los datos del navegador se pierde. Un código de copia te permite pasar tu progreso a otro teléfono, tableta u ordenador, o recuperarlo si se borran los datos del navegador.",
 /* levels, ranks */
 "Foundations":"Fundamentos","Intermediate":"Intermedio","Advanced":"Avanzado",
@@ -1005,7 +1010,7 @@ const ES_UI = {
 "Make my backup code":"Crear mi código de copia","Making your code…":"Creando tu código…","Your backup code":"Tu código de copia","Copy code":"Copiar código","Save as a file":"Guardar como archivo",
 "Keep it somewhere safe, like a note on your phone or an email to yourself. Anyone who has this code could load your progress, so only share it if you mean to.":"Guárdalo en un lugar seguro, como una nota en tu teléfono o un correo a ti mismo. Cualquiera que tenga este código podría cargar tu progreso, así que solo compártelo si de verdad quieres.",
 "Paste a backup code or open a backup file. You'll see what's inside before anything changes.":"Pega un código de copia o abre un archivo de copia. Verás lo que contiene antes de que cambie nada.","Backup code":"Código de copia","Or open a backup file":"O abre un archivo de copia","Check this code":"Comprobar este código","This backup has:":"Esta copia tiene:",
-"Loading it replaces the progress you have here now (in your Claude account too). This can't be undone, so if you want to keep your current progress, make a backup of it first.":"Cargarla reemplaza el progreso que tienes aquí ahora (también en tu cuenta de Claude). No se puede deshacer, así que si quieres conservar tu progreso actual, haz antes una copia.",
+"Loading it replaces the progress you have here now (in your Google account too). This can't be undone, so if you want to keep your current progress, make a backup of it first.":"Cargarla reemplaza el progreso que tienes aquí ahora (también en tu cuenta de Google). No se puede deshacer, así que si quieres conservar tu progreso actual, haz antes una copia.",
 "Loading it replaces the progress you have here now. This can't be undone, so if you want to keep your current progress, make a backup of it first.":"Cargarla reemplaza el progreso que tienes aquí ahora. No se puede deshacer, así que si quieres conservar tu progreso actual, haz antes una copia.",
 "Replace my progress with this backup":"Reemplazar mi progreso con esta copia",
 "That doesn't look like a Market Lab backup code. Codes start with ML1: or ML0:. Check that you copied the whole code.":"Eso no parece un código de copia de Market Lab. Los códigos empiezan por ML1: o ML0:. Comprueba que copiaste el código entero.",
@@ -2709,24 +2714,24 @@ let S = defaultState();
 function defaultState(){ return {v:1, xp:0, done:{}, firstTry:{}, missions:{}, toolsUsed:{}, exams:{}, examBest:{}, flags:{}, watch:{}, plan:null, real:{cash:START_CASH, pos:{}, trades:[], hist:[]}, sim:newSim(), settings:{size:"m", font:"atkinson", spacious:false, calm:false, lang:detectLang(), warm:"ask"}, wheel:{base:0, used:0, won:0}, lastLesson:null, rev:{}, revStats:{correct:0, sessions:0, lastDay:null, streak:0, best:0, bonusDay:null}}; }
 
 /* persistence: private per-person doc in db, else browser storage */
-// storeKind: "checking" until we know; "cloud" = this person's Claude account; "browser" = this browser only
+// storeKind: "checking" until we know; "cloud" = this person's Google account; "browser" = this browser only
 let dbRef=null, saveTimer=null, saving=false, dirty=false, storeKind="checking", IS_OWNER=false;
 function saveSoon(){ dirty=true; clearTimeout(saveTimer); saveTimer=setTimeout(flush, 900); try{ localStorage.setItem("marketlab", JSON.stringify(S)); }catch(e){} }
 function setStore(kind){ if(storeKind===kind) return; storeKind=kind; if(currentView()==="home") route(); }
 async function flush(){
   if(!dbRef || saving || !dirty) return;
   saving=true; dirty=false;
-  try{ await dbRef.set(JSON.parse(JSON.stringify(S))); }
+  try{ await dbRef.set(JSON.parse(JSON.stringify(S))); if(dirty){ clearTimeout(saveTimer); saveTimer=setTimeout(flush, document.visibilityState==="hidden"?0:900); } }
   catch(e){
     console.warn("save failed", e);
     // a refused write means this viewer can't save to the database (e.g. a shared, view-only link): keep using browser storage
-    if(e && ["invalid_argument","not_granted","capability_disabled","capability_removed","revoked","transform_error"].includes(e.code)){ dbRef=null; setStore("browser"); }
+    if(e && ["invalid_argument","not_granted","capability_disabled","capability_removed","revoked","transform_error","permission-denied","unauthenticated","invalid-argument"].includes(e.code)){ dbRef=null; setStore("browser"); }
     else dirty=true; // transient: try again with the next change
   }
   saving=false;
 }
 function saveNote(){
-  if(storeKind==="cloud") return "Your progress saves to your Claude account automatically, so it follows you to any device.";
+  if(storeKind==="cloud") return "Your progress saves to your Google account automatically, so it follows you to any device.";
   if(storeKind==="browser") return "Your progress saves in this browser only. It stays on this device, and clearing your browser data erases it.";
   return "Checking where your progress is saved…";
 }
@@ -2750,13 +2755,19 @@ const local = loadLocal(); if(local) S = merge(local);
     const timer = new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),10000));
     const snap = await Promise.race([dbRef.get(), timer]);
     let loaded=false;
-    if(snap.exists){ const o=snap.data(); if(o && (o.xp||0) >= (S.xp||0)) { S = merge(JSON.parse(JSON.stringify(o))); applySettings(); loaded=true; } else dirty=true; }
+    if(snap.exists){ const o=snap.data(); if(o && (o.xp||0) >= (S.xp||0)) { S = merge(JSON.parse(JSON.stringify(o))); applySettings(); loaded=true; try{ localStorage.setItem("marketlab", JSON.stringify(S)); }catch(e){} } else dirty=true; }
     else dirty=true;
     storeKind="cloud";
     if(dirty) await flush();       // a refused first write switches this viewer to browser saving
     if(loaded || currentView()==="home") route();
   }catch(e){ console.warn("cloud save unavailable", e); dbRef=null; setStore("browser"); }
 })();
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden" && dirty && dbRef){ clearTimeout(saveTimer); flush(); } });
+window.siteProgress = {
+  kind: ()=>storeKind,
+  async saveNow(){ try{ localStorage.setItem("marketlab", JSON.stringify(S)); }catch(e){} if(!dbRef) return false; clearTimeout(saveTimer); for(let i=0; saving && i<100; i++) await new Promise(r=>setTimeout(r,50)); if(saving) return false; dirty=true; await flush(); return !!dbRef && !dirty; },
+  stop(){ clearTimeout(saveTimer); dbRef=null; }
+};
 
 /* real market data: written into this artifact's database by Claude from Yahoo Finance */
 let REAL = {status:"loading", meta:null, docs:{}, gotMeta:false, gotDocs:false};
@@ -3066,7 +3077,8 @@ function viewWelcome(){
       <div class="wstep"><b>Real markets</b><span>Real prices for companies like Apple and Nike, plus a real-price practice account.</span></div>
       <div class="wstep"><b>Make it comfortable</b><span><b>Aa Settings</b> gives you bigger text, an easier font, extra spacing or no motion.</span></div>
     </div>
-    <p class="small muted">${saveNote()}</p>
+    <p class="small muted">${saveNote()}</p>${window.siteAccount&&siteAccount.state==="out"?`
+    <p class="small muted"><button class="linkbtn" type="button" data-signin>Sign in with Google</button> to keep your progress on all your devices, or to bring it here from another one.</p>`:""}
     <p class="small muted">Market Lab is for learning. Nothing here is advice about real investments.</p>
     <div class="row"><a class="btn" href="#lesson-m1a" id="w-start" style="text-decoration:none">Start the first lesson</a><button class="btn quiet" id="w-look">Look around first</button></div>
   </div></section>`;
@@ -4436,7 +4448,7 @@ function applyBackup(o){
 function backupNudge(){
   if(storeKind!=="browser" || S.xp<=0) return "";
   if(S.lastBackup && Date.now()-Date.parse(S.lastBackup) < 7*86400000) return "";
-  return `<div class="nudge"><div class="stack" style="gap:2px"><b>Your progress is only saved in this browser.</b><span class="small">Make a backup code so you can't lose it, and so you can move it to another device.</span></div><a class="btn quiet" href="#backup" style="text-decoration:none">Back up now</a></div>`;
+  return `<div class="nudge"><div class="stack" style="gap:2px"><b>Your progress is only saved in this browser.</b><span class="small">Make a backup code so you can't lose it, and so you can move it to another device.</span></div><div class="row" style="gap:8px">${window.siteAccount&&siteAccount.state==="out"?`<button class="btn quiet" type="button" data-signin>Sign in with Google</button>`:""}<a class="btn quiet" href="#backup" style="text-decoration:none">Back up now</a></div></div>`;
 }
 function viewBackup(){
   const u=backupUI, when=d=>new Date(d).toLocaleDateString(LOC(),{month:"short",day:"numeric",year:"numeric"});
@@ -4469,7 +4481,7 @@ function viewBackup(){
           <li>Real-price account: ${money(p.realV)}</li>
           ${p.at?`<li>Made on ${when(p.at)}</li>`:""}
         </ul>
-        <span class="small">Loading it replaces the progress you have here now${storeKind==="cloud"?" (in your Claude account too)":""}. This can't be undone, so if you want to keep your current progress, make a backup of it first.</span>
+        <span class="small">Loading it replaces the progress you have here now${storeKind==="cloud"?" (in your Google account too)":""}. This can't be undone, so if you want to keep your current progress, make a backup of it first.</span>
         <div class="row"><button class="btn" id="bk-apply">Replace my progress with this backup</button><button class="btn quiet" id="bk-cancel">Cancel</button></div>
       </div>`:""}
     </div>
@@ -4644,7 +4656,7 @@ function openSettings(){
     <div class="stack"><span class="label">Line spacing</span><div class="seg">${opt("spacious",false,"Normal")}${opt("spacious",true,"Extra space")}</div></div>
     <div class="stack"><span class="label">Warm-up before lessons</span><div class="seg">${opt("warm","ask","Ask me")}${opt("warm","always","Always")}${opt("warm","never","Never")}</div><span class="small muted">A quick question from an earlier lesson before a new one starts.</span></div>
     <div class="stack"><span class="label">Motion</span><div class="seg">${opt("calm",false,"Animations on")}${opt("calm",true,"Calm: no motion")}</div></div>
-    <div class="stack"><span class="label">Your progress</span><span class="small">${saveNote()}</span><a class="btn quiet small" href="#backup" id="to-backup" style="justify-self:start;text-decoration:none">Back up or restore</a></div>
+    <div class="stack"><span class="label">Your progress</span><span class="small">${saveNote()}</span>${window.siteAccount&&siteAccount.state?`<button class="btn quiet small" type="button" data-signin style="justify-self:start">${siteAccount.state==="in"?"Your account":"Sign in with Google"}</button>`:""}<a class="btn quiet small" href="#backup" id="to-backup" style="justify-self:start;text-decoration:none">Back up or restore</a></div>
     <div class="panel stack small"><b>Tips if you get overwhelmed</b><span>Do one lesson, then stop. Your place is saved.</span><span>The market only moves when you press Next day.</span><span>Every lesson card has a "Read it to me" button when audio is available.</span></div>
   </div>`;
   document.body.appendChild(d);
@@ -4672,14 +4684,14 @@ function fitHeader(){
   // true when every visible item sits on the same row (their vertical centers line up)
   const oneRow=sel=>{ const m=[...top.querySelectorAll(sel)].filter(e=>e.getClientRects().length).map(e=>{ const r=e.getBoundingClientRect(); return r.top+r.height/2; }); return m.length<2 || Math.max(...m)-Math.min(...m)<8; };
   top.classList.remove("compact","tiny","menu-open");
-  if(oneRow(".brand, #nav a, #xpchip, #lang-btn, #open-settings")){ if(open) setMenu(false); return; }
+  if(oneRow(".brand, #nav a, #xpchip, #lang-btn, #auth-btn, #open-settings")){ if(open) setMenu(false); return; }
   top.classList.add("compact");
-  if(!oneRow(".brand, #menu-btn, #xpchip, #lang-btn, #open-settings")) top.classList.add("tiny");
+  if(!oneRow(".brand, #menu-btn, #xpchip, #lang-btn, #auth-btn, #open-settings")) top.classList.add("tiny");
   if(open) top.classList.add("menu-open");
 }
 function fitSoon(){ if(fitSoon.pending) return; fitSoon.pending=true; requestAnimationFrame(()=>{ fitSoon.pending=false; fitHeader(); }); }
 $("#menu-btn").addEventListener("click",()=>setMenu(!document.querySelector("header.top").classList.contains("menu-open")));
-document.querySelector("header.top").addEventListener("click",e=>{ if(e.target.closest("#nav a, #lang-btn, #open-settings")) setMenu(false); });
+document.querySelector("header.top").addEventListener("click",e=>{ if(e.target.closest("#nav a, #lang-btn, #auth-btn, #open-settings")) setMenu(false); });
 document.addEventListener("click",e=>{ const top=document.querySelector("header.top"); if(top.classList.contains("menu-open") && !top.contains(e.target)) setMenu(false); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && document.querySelector("header.top").classList.contains("menu-open")) setMenu(false, true); });
 window.addEventListener("hashchange",()=>setMenu(false));
