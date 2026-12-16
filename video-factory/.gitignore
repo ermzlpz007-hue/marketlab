@@ -1,0 +1,5 @@
+# modelos de voz pesados: se bajan con tools/descargar_modelos.sh
+assets/kokoro/
+assets/voices/
+out/
+__pycache__/

@@ -1,0 +1,33 @@
+{
+ "id": "m30a-leccion", "lang": "en", "lesson_id": "m30a", "format": "leccion",
+ "series": "Level 1 · Your own money",
+ "post_title": "The 50/30/20 rule in one minute",
+ "caption": "If your money disappears before the month ends, it's not that you earn too little: it's the order you use it in. Free lesson. How much would you save?",
+ "hashtags": ["personalfinance", "budgeting", "moneytips", "savingmoney", "learnontiktok"],
+ "scenes": [
+  {"type": "hook", "kicker": "Your own money · Lesson 1",
+   "text": "Why does your money *disappear* before the month ends?",
+   "sub": "The rule people who actually save use",
+   "say": "Why does your money disappear before the month ends?"},
+  {"type": "point", "kicker": "The problem",
+   "title": "You spend first and save *what's left*",
+   "bullets": ["Your paycheck lands", "It goes to takeout, rides and apps", "By month's end, there's… *nothing*"],
+   "say": "The problem is the order. When money comes in, we spend first. It goes to takeout, rides and subscriptions. And by the end of the month, what's left to save is *nothing*."},
+  {"type": "bars", "kicker": "The fix", "title": "The 50/30/20 rule",
+   "items": [{"label": "Needs", "value": 50, "display": "50%"},
+             {"label": "Wants", "value": 30, "display": "30%"},
+             {"label": "Savings", "value": 20, "display": "20%"}],
+   "say": "The fix is a budget, and the easiest rule is {50/30/20.|fifty, thirty, twenty.} {50%|Fifty percent} goes to needs, like rent, transport or your phone bill. {30%|Thirty percent} is for wants. And {20%|twenty percent} goes straight to *savings*."},
+  {"type": "number", "label": "If you make $2,000 a month",
+   "value": 400, "prefix": "$", "tone": "up", "math": "2,000 × 20% = 400",
+   "sub": "goes to savings *before* you spend",
+   "say": "For example, if you make {$2,000|two thousand dollars} a month, {$400|four hundred} goes to savings. Before you spend a single dollar."},
+  {"type": "keyidea", "text": "Pay yourself *first*: move your savings the day the money arrives.",
+   "say": "The key is to pay yourself *first*. Move your savings the same day the money arrives, and spend from the rest. A budget isn't about spending less. It's about choosing what your money does."},
+  {"type": "quiz", "question": "You get $1,500 a month. Using 50/30/20, how much do you save?",
+   "options": ["$450", "$300", "$750"], "answer": 1, "countdown": 3,
+   "say": "Let's check. You get {$1,500|fifteen hundred dollars} a month. Using {50/30/20|fifty, thirty, twenty}, how much do you save?",
+   "reveal_say": "It's B: {$300.|three hundred dollars.} That's {20%|twenty percent} of {$1,500.|fifteen hundred.}"},
+  {"type": "cta", "say": "This lesson is part of Market Lab: over a hundred free lessons to learn about money at your own pace. The link is in my bio."}
+ ]
+}

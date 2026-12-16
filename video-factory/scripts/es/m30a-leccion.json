@@ -1,0 +1,91 @@
+{
+ "id": "m30a-leccion",
+ "lang": "es",
+ "lesson_id": "m30a",
+ "format": "leccion",
+ "series": "Nivel 1 · Tu dinero",
+ "post_title": "La regla 50/30/20 en 1 minuto",
+ "caption": "Si tu dinero desaparece antes de fin de mes, no es que ganes poco: es el orden en que lo usas. Lección 1 de Tu dinero. ¿Cuánto ahorrarías tú? Te leo en comentarios.",
+ "hashtags": [
+  "finanzaspersonales",
+  "educacionfinanciera",
+  "ahorro",
+  "presupuesto",
+  "dinero",
+  "aprendeentiktok"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "text": "¿Por qué tu dinero *desaparece* antes de fin de mes?",
+   "sub": "La regla que usan los que sí ahorran",
+   "say": "¿Por qué tu dinero desaparece antes de fin de mes?",
+   "kicker": "Tu dinero · Lección 1"
+  },
+  {
+   "type": "point",
+   "kicker": "El problema",
+   "title": "Gastas primero y ahorras *lo que sobra*",
+   "bullets": [
+    "Llega tu sueldo o tu domingo",
+    "Se va en antojos, salidas y apps",
+    "A fin de mes sobra… *nada*"
+   ],
+   "say": "El problema es el orden. Cuando llega el dinero, gastamos primero. Se va en antojos, salidas y suscripciones. Y a fin de mes, lo que sobra para ahorrar es *nada*."
+  },
+  {
+   "type": "bars",
+   "title": "La regla 50/30/20",
+   "items": [
+    {
+     "label": "Necesidades",
+     "value": 50,
+     "display": "50%"
+    },
+    {
+     "label": "Gustos",
+     "value": 30,
+     "display": "30%"
+    },
+    {
+     "label": "Ahorro",
+     "value": 20,
+     "display": "20%"
+    }
+   ],
+   "say": "La solución es un presupuesto, y la regla más fácil es la {50/30/20|cincuenta, treinta, veinte}. El {50%|cincuenta por ciento} va a tus necesidades, como el transporte o el plan del celular. El {30%|treinta por ciento} es para tus gustos. Y el {20%|veinte por ciento} se va directo al *ahorro*."
+  },
+  {
+   "type": "number",
+   "label": "Si ganas $8,000 al mes",
+   "value": 1600,
+   "prefix": "$",
+   "tone": "up",
+   "sub": "van al ahorro *antes* de gastar",
+   "say": "Por ejemplo, si ganas {$8,000|ocho mil pesos} al mes, {$1,600|mil seiscientos} van al ahorro. Antes de gastar un solo peso.",
+   "math": "8,000 × 20% = 1,600"
+  },
+  {
+   "type": "keyidea",
+   "text": "Págate a ti *primero*: aparta tu ahorro el día que llega el dinero.",
+   "say": "La clave es pagarte a ti *primero*. Aparta tu ahorro el mismo día que llega el dinero, y gasta del resto. Un presupuesto no es gastar menos. Es decidir qué hace tu dinero."
+  },
+  {
+   "type": "quiz",
+   "question": "Recibes $4,000 al mes. Con la regla 50/30/20, ¿cuánto ahorras?",
+   "options": [
+    "$1,200",
+    "$800",
+    "$2,000"
+   ],
+   "answer": 1,
+   "countdown": 3,
+   "say": "A ver si quedó claro. Recibes {$4,000|cuatro mil pesos} al mes. Con la regla {50/30/20|cincuenta, treinta, veinte}, ¿cuánto ahorras?",
+   "reveal_say": "Es la B: {$800|ochocientos pesos}. El {20%|veinte por ciento} de {$4,000.|cuatro mil.}"
+  },
+  {
+   "type": "cta",
+   "say": "Esta lección es parte de Market Lab: más de cien lecciones gratis para aprender de dinero a tu ritmo. El link está en mi perfil."
+  }
+ ]
+}

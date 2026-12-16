@@ -1,0 +1,32 @@
+{
+ "id": "m5a-mito", "lang": "es", "lesson_id": "m5a", "format": "mito",
+ "series": "Nivel 1 · Gestión del riesgo",
+ "post_title": "¿Pierdes 50% y ganas 50%? No quedas igual",
+ "caption": "Casi todos fallan esta cuenta. Lección gratis de gestión del riesgo. ¿Tú qué habrías contestado?",
+ "hashtags": ["finanzaspersonales", "educacionfinanciera", "inversiones", "riesgo", "aprendeentiktok"],
+ "scenes": [
+  {"type": "hook", "kicker": "Mito o realidad",
+   "text": "Si pierdes 50% y luego ganas 50%, ¿*quedas igual*?",
+   "sub": "Spoiler: no. Y te explico por qué.",
+   "say": "Si pierdes {50%|cincuenta por ciento} y luego ganas {50%|cincuenta por ciento}, ¿quedas igual?"},
+  {"type": "compare", "title": "¿Quedas igual?",
+   "left": {"text": "Pierdo 50%, gano 50% y recupero todo."},
+   "right": {"text": "Para recuperar un 50% perdido necesitas ganar *100%*."},
+   "say": "Casi todos creen que sí: pierdes la mitad, recuperas la mitad, y listo. Pero no. Para recuperar una pérdida del {50%|cincuenta por ciento}, necesitas ganar el {100%|cien por ciento}."},
+  {"type": "number", "label": "Empiezas con $1,000, pierdes 50% y ganas 50%",
+   "value": 750, "prefix": "$", "tone": "down", "math": "1,000 → 500 → 750",
+   "sub": "y no los *$1,000* con los que empezaste",
+   "say": "Hagamos la cuenta. Empiezas con {$1,000|mil pesos} y pierdes la mitad: te quedan quinientos. Luego ganas el {50%|cincuenta por ciento} de quinientos, que son doscientos cincuenta. Terminas con {$750|setecientos cincuenta pesos}."},
+  {"type": "point", "kicker": "Por qué pasa",
+   "title": "Las pérdidas pesan *más* que las ganancias",
+   "bullets": ["La ganancia se calcula sobre menos dinero", "Perder 50% exige ganar 100%", "Perder 10% exige ganar 11%"],
+   "say": "¿Por qué pasa esto? Porque la ganancia se calcula sobre menos dinero del que tenías. Si pierdes la mitad, tu dinero se tiene que duplicar para volver. Y aunque pierdas poquito, como un {10%|diez por ciento}, necesitas ganar casi un {11%|once por ciento}."},
+  {"type": "keyidea", "text": "Primero *protege* tu dinero. Después piensa en ganar.",
+   "say": "Por eso los profesionales se preocupan más por no perder mucho que por ganar mucho. Una pérdida grande puede tardar años en recuperarse. Regla número uno: protege tu dinero."},
+  {"type": "quiz", "question": "Tu dinero cae 20%. ¿Cuánto tiene que subir para volver a donde estaba?",
+   "options": ["20%", "25%", "40%"], "answer": 1, "countdown": 3,
+   "say": "A ver si quedó claro. Tu dinero cae un {20%|veinte por ciento}. ¿Cuánto tiene que subir para volver a donde estaba?",
+   "reveal_say": "Es la B: {25%.|veinticinco por ciento.} Si de cien te quedan ochenta, te faltan veinte, y veinte es la cuarta parte de ochenta."},
+  {"type": "cta", "say": "Esta lección es parte de Market Lab: más de cien lecciones gratis para aprender de dinero a tu ritmo. El link está en mi perfil."}
+ ]
+}
