@@ -541,6 +541,7 @@ def build(script):
     LEAD, GAP, TAIL = 0.12, 0.16, 0.32
     n = len(script["scenes"])
     for idx, sd in enumerate(script["scenes"]):
+        print(f"  voz: escena {idx + 1} de {n}", flush=True)
         sc = Scene(sd, lang, idx, n)
         sc.start = t
         rel = LEAD
@@ -620,6 +621,7 @@ def render(path, preview=False, theme=None):
     outdir = os.path.join(ROOT, "out", lang)
     os.makedirs(outdir, exist_ok=True)
     t0 = time.time()
+    print(f"Creando el video {sid}...", flush=True)
     scenes, caps, total, voice = build(script)
 
     # ---------------- audio
@@ -641,6 +643,7 @@ def render(path, preview=False, theme=None):
     audio.write_wav(wav, mix[: int(total * audio.SR)])
 
     # ---------------- video
+    print("  armando las imágenes del video:", flush=True)
     bg, seg = make_base(script, scenes)
     mp4 = os.path.join(outdir, f"{sid}.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
