@@ -73,6 +73,28 @@ python3 vf.py video scripts/es/m30a-leccion.json --tema dark   # versión en mod
 python3 vf.py extraer                                  # vuelve a leer las lecciones si cambias el sitio
 ```
 
+## Automático en GitHub (todos los días)
+
+El archivo `.github/workflows/daily-videos.yml` (en la raíz del repositorio) crea los videos en los servidores
+de GitHub, aunque tu computadora esté apagada:
+
+- Corre todos los días a las **5:17 am, hora del centro de México**, y hace la siguiente lección en español y en inglés.
+- Deja los videos, sus portadas y el texto para publicar en **Releases** del repositorio
+  (`https://github.com/ermzlpz007-hue/marketlab/releases`). Ojo: el repositorio es público, así que esos videos también.
+- Guarda el avance en `data/progress.json` y los guiones en `scripts/`.
+- Si algo falla, GitHub te manda un correo.
+
+**Para activarlo (una vez):** en GitHub, entra a **Settings > Secrets and variables > Actions > New repository secret**,
+ponle de nombre `ANTHROPIC_API_KEY` y pega tu clave de la Consola de Claude.
+
+**Para correrlo a mano o hacer más videos:** pestaña **Actions > Videos diarios > Run workflow**, y ahí eliges
+cuántas lecciones e idiomas.
+
+**Para cambiar la hora:** edita la línea `cron` del archivo (está en hora UTC: México centro es UTC-6).
+**Para pausarlo:** Actions > Videos diarios > los tres puntos > Disable workflow.
+
+Cada día cuesta unos US$0.20 de la API de Claude (dos guiones), unos US$6 al mes.
+
 ## Formatos
 
 Se turnan solos, para que los videos no se vean repetidos (YouTube y TikTok castigan el contenido en serie):

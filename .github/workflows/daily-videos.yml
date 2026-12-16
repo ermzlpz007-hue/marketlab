@@ -1,0 +1,110 @@
+name: Videos diarios
+
+# Todos los días a las 5:17 am (hora del centro de México) escribe los guiones y crea los videos de la
+# siguiente lección, en español y en inglés, y los deja en una "Release" del repositorio para descargarlos.
+# También se puede correr a mano: pestaña Actions > Videos diarios > Run workflow.
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+    inputs:
+      cuantos:
+        description: "Cuántas lecciones (cada una da un video por idioma)"
+        default: "1"
+      idioma:
+        description: "Idiomas: es, en o es,en"
+        default: "es,en"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: videos-diarios
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: video-factory
+    env:
+      CUANTOS: ${{ inputs.cuantos || '1' }}
+      IDIOMA: ${{ inputs.idioma || 'es,en' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar la clave de Claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Falta el secreto ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: video-factory/requirements.txt
+
+      - name: Instalar ffmpeg y las librerías
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+
+      - name: Guardar los modelos de voz entre días
+        uses: actions/cache@v4
+        with:
+          path: |
+            video-factory/assets/kokoro
+            video-factory/assets/voices
+          key: modelos-voz-v1
+
+      - name: Bajar los modelos de voz (solo la primera vez)
+        run: bash tools/descargar_modelos.sh
+
+      - name: Escribir los guiones y crear los videos
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 vf.py siguiente --cuantos "$CUANTOS" --idioma "$IDIOMA"
+
+      - name: Publicar los videos en una Release
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(out/*/*.mp4 out/*/*.jpg out/*/*.txt)
+          if [ ${#files[@]} -eq 0 ]; then echo "No hay videos nuevos."; exit 0; fi
+          day=$(TZ=America/Mexico_City date +%Y-%m-%d)
+          tag="videos-$day-${{ github.run_number }}"
+          notes=$(mktemp)
+          {
+            echo "Revisa cada video antes de publicarlo. Abajo está el texto para la publicación de cada uno."
+            for t in out/*/*.txt; do
+              echo
+              echo "## $(basename "$(dirname "$t")") · $(basename "$t" .txt)"
+              echo '```'
+              cat "$t"
+              echo '```'
+            done
+          } > "$notes"
+          gh release create "$tag" "${files[@]}" --title "Videos del $day" --notes-file "$notes" --latest=false
+
+      - name: Guardar el avance y los guiones
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/progress.json scripts
+          git diff --staged --quiet && exit 0
+          git commit -m "Videos diarios: avance y guiones"
+          for i in 1 2 3 4; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
