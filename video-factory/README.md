@@ -24,6 +24,28 @@ bash tools/descargar_modelos.sh
 
 Para que Claude escriba los guiones, inicia sesión con tu cuenta de la Consola de Claude (`ant auth login`). Si lo prefieres, usa una clave de API en la variable `ANTHROPIC_API_KEY`.
 
+### En Windows
+
+- **Versión de Python:** usa Python 3.12 o 3.13. Con una versión más nueva, algunas librerías (scipy, onnxruntime) todavía no tienen instalador listo y `pip` falla. Si tienes otra versión, instala la 3.13 desde python.org o con `py install 3.13`, y luego usa `py -3.13` en lugar de `python3`:
+  ```powershell
+  py -3.13 -m pip install -r requirements.txt
+  ```
+  ```powershell
+  py -3.13 vf.py siguiente --cuantos 1
+  ```
+- **Descargar las voces:** en lugar de `descargar_modelos.sh`, usa:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File tools\descargar_modelos.ps1
+  ```
+- **Instalar ffmpeg y Node.js:**
+  ```powershell
+  winget install Gyan.FFmpeg
+  ```
+  ```powershell
+  winget install OpenJS.NodeJS.LTS
+  ```
+  Al terminar, cierra la terminal y abre otra.
+
 ## Uso diario
 
 ```bash
