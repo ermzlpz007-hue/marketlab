@@ -32,26 +32,28 @@ class BarItem(BaseModel):
 
 
 class Scene(BaseModel):
+    # Todos los campos son obligatorios (los que no usa la escena van vacíos, "" o []):
+    # la API rechaza los esquemas con demasiados campos opcionales ("Schema is too complex").
     type: Literal["hook", "point", "bars", "number", "compare", "keyidea", "quiz", "cta"]
     say: str = Field(description="What the voice says. Use {on-screen|spoken} for numbers and symbols.")
-    kicker: str = ""
-    text: str = ""
-    sub: str = ""
-    title: str = ""
-    bullets: List[str] = []
-    items: List[BarItem] = []
-    label: str = ""
-    value: float = 0
-    prefix: str = ""
-    suffix: str = ""
-    tone: Literal["up", "down", "neutral"] = "neutral"
-    math: str = ""
-    left_text: str = ""
-    right_text: str = ""
-    question: str = ""
-    options: List[str] = []
-    answer: int = 0
-    reveal_say: str = ""
+    kicker: str
+    text: str
+    sub: str
+    title: str
+    bullets: List[str]
+    items: List[BarItem]
+    label: str
+    value: float
+    prefix: str
+    suffix: str
+    tone: Literal["up", "down", "neutral"]
+    math: str
+    left_text: str
+    right_text: str
+    question: str
+    options: List[str]
+    answer: int
+    reveal_say: str
 
 
 class VideoScript(BaseModel):
@@ -97,7 +99,7 @@ animates in the website's own minimalist style, read aloud by a synthetic voice.
   "{$1,600|sixteen hundred dollars}", "{ETF|E T F}". Never leave a digit, %, $ or / outside braces in `say`.
 - Fields that are only shown (title, bullets, labels, options, math) use digits and symbols normally.
 
-## Scene types (fill only the fields listed; leave the others empty)
+## Scene types (every scene has every field: fill only the fields listed, set the others to "" or [] or 0, and tone to "neutral")
 - hook: `kicker` (short series label, e.g. "Tu dinero · Lección 3"), `text` (the hook question or bold claim,
   max 12 words, one *emphasis*), `sub` (max 9 words, promise of what they will learn), `say` (exactly the hook text,
   spoken). The first 2 seconds decide everything: open with a question, a surprising number or a common mistake.
@@ -160,22 +162,41 @@ def write(lesson_id, lang="es", fmt="leccion", model=MODEL, effort="medium"):
             f"{lesson_block(lesson, lang)}")
 
     client = anthropic.Anthropic()
-    resp = client.beta.messages.parse(
+    common = dict(
         model=model,
         max_tokens=16000,
         system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
-        messages=[{"role": "user", "content": user}],
         thinking={"type": "adaptive"},
-        output_config={"effort": effort},
-        output_format=VideoScript,
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
     )
-    if resp.stop_reason == "refusal":
-        raise SystemExit(f"Claude no escribió el guion de {lesson_id} (rechazo: {resp.stop_details}).")
-    if resp.stop_reason == "max_tokens" or resp.parsed_output is None:
+    try:
+        resp = client.beta.messages.parse(
+            **common,
+            messages=[{"role": "user", "content": user}],
+            output_config={"effort": effort},
+            output_format=VideoScript,
+        )
+        check_stop(resp, lesson_id)
+        vs = resp.parsed_output
+    except anthropic.BadRequestError as e:
+        if "schema" not in str(e).lower():
+            raise
+        # Respaldo: si la API no acepta el esquema, se pide el JSON como texto y se valida aquí.
+        print("  (la API no aceptó el esquema; pido el guion como texto JSON)")
+        schema = json.dumps(VideoScript.model_json_schema(), ensure_ascii=False)
+        resp = client.beta.messages.create(
+            **common,
+            messages=[{"role": "user", "content": user + "\n\nReply with ONLY one JSON object (no code fences, "
+                       "no other text) that matches this JSON schema:\n" + schema}],
+            output_config={"effort": effort},
+        )
+        check_stop(resp, lesson_id)
+        raw = "".join(b.text for b in resp.content if b.type == "text")
+        raw = raw[raw.find("{"):raw.rfind("}") + 1]
+        vs = VideoScript.model_validate_json(raw)
+    if vs is None:
         raise SystemExit(f"El guion de {lesson_id} quedó incompleto; vuelve a intentarlo.")
-    vs = resp.parsed_output
 
     script = {
         "id": f"{lesson_id}-{fmt}", "lang": lang, "lesson_id": lesson_id, "format": fmt,
@@ -193,6 +214,13 @@ def write(lesson_id, lang="es", fmt="leccion", model=MODEL, effort="medium"):
     for p in problems:
         print("  revisar:", p)
     return out
+
+
+def check_stop(resp, lesson_id):
+    if resp.stop_reason == "refusal":
+        raise SystemExit(f"Claude no escribió el guion de {lesson_id} (rechazo: {resp.stop_details}).")
+    if resp.stop_reason == "max_tokens":
+        raise SystemExit(f"El guion de {lesson_id} quedó incompleto; vuelve a intentarlo.")
 
 
 def series_name(lesson, lang):
